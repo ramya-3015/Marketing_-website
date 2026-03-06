@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accord | Creative Digital Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        /* ================= GLOBAL STYLES ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica', Arial, sans-serif; background: #000; color: white; scroll-behavior: smooth; overflow-x: hidden; }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 50px; background: rgba(0, 0, 0, 0.95);
+            position: fixed; width: 100%; z-index: 1000; border-bottom: 1px solid #222;
+        }
+        /* Top Left "ACCORD" Logo Style */
+        .navbar .logo { 
+            font-size: 24px; 
+            font-weight: bold; 
+            letter-spacing: 2px; 
+            color: #fff; 
+            text-transform: uppercase;
+        }
+        
+        .nav-links { list-style: none; display: flex; gap: 25px; align-items: center; }
+        .nav-links a { color: white; text-decoration: none; font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.3s; text-transform: uppercase; }
+        .nav-links a:hover { color: #379E94; }
+        
+        .search-box { position: relative; display: flex; align-items: center; background: #222; padding: 5px 15px; border-radius: 20px; }
+        .search-box input { background: none; border: none; color: white; outline: none; padding-left: 10px; font-size: 13px; }
+        .search-box i { color: #777; font-size: 14px; }
+
+        /* ================= HERO VIDEO ================= */
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .hero-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); }
+        .hero-content { z-index: 1; }
+        .hero-content h1 { font-size: 4.5rem; letter-spacing: -2px; line-height: 1; }
+        .hero-content p { font-size: 1.2rem; margin: 20px 0; color: #ccc; }
+        .hero-btn { display: inline-block; padding: 15px 35px; background: #379E94; color: white; text-decoration: none; border-radius: 30px; font-weight: bold; transition: 0.3s; }
+
+        /* ================= WHO WE ARE (SLIDESHOW) ================= */
+        .who-we-are { padding: 100px 20px; text-align: center; background: #0a0a0a; }
+        .who-we-are h2 { font-size: 2.5rem; margin-bottom: 50px; }
+        .slideshow-container { max-width: 800px; margin: auto; position: relative; }
+        .card { background: white; color: black; border-radius: 20px; padding: 60px 40px; display: none; animation: fadeEffect 0.8s; }
+        .t-company { font-size: 24px; font-weight: bold; color: #379E94; margin-bottom: 10px; }
+        .t-text { font-size: 18px; line-height: 1.6; color: #333; font-style: italic; margin-bottom: 20px; }
+        
+        .dots { margin-top: 30px; }
+        .dot { height: 10px; width: 10px; background: #444; border-radius: 50%; display: inline-block; margin: 5px; cursor: pointer; }
+        .dot.active { background: #379E94; width: 30px; border-radius: 10px; }
+
+        /* ================= EXPERTISE ================= */
+        .expertise { padding: 100px 50px; text-align: center; }
+        .expertise-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; max-width: 1200px; margin: auto; }
+        .exp-box { background: #111; padding: 40px 20px; border-radius: 15px; border: 1px solid #222; transition: 0.3s; }
+        .exp-box i { font-size: 40px; color: #379E94; margin-bottom: 15px; }
+
+        /* ================= OVERLAY PAGES ================= */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 2000; transform: translateY(100%);
+            transition: 0.6s cubic-bezier(0.77, 0, 0.175, 1); overflow-y: auto; padding: 100px 50px;
+        }
+        .overlay.active { transform: translateY(0); }
+        .close-btn { position: absolute; top: 40px; right: 50px; font-size: 35px; cursor: pointer; color: #379E94; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .grid-item { background: #0f0f0f; border-radius: 20px; overflow: hidden; border: 1px solid #222; }
+        .grid-item img { width: 100%; height: 250px; object-fit: cover; }
+        .grid-info { padding: 30px; }
+
+        /* ================= FOOTER ================= */
+        footer { padding: 100px 50px; background: #000; border-top: 1px solid #222; display: flex; justify-content: space-between; align-items: flex-end; }
+        .footer-logo { font-size: 24px; font-weight: bold; letter-spacing: 2px; }
+        .big-text { font-size: 100px; font-weight: bold; line-height: 0.8; text-align: right; letter-spacing: -5px; }
+
+        @keyframes fadeEffect { from {opacity: 0; transform: scale(0.95);} to {opacity: 1; transform: scale(1);} }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">ACCORD</div>
+    
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search...">
+    </div>
+    
+    <ul class="nav-links">
+        <li><a onclick="scrollToSection('who')">Who We Are</a></li>
+        <li><a onclick="openOverlay('work-overlay')">Our Work</a></li>
+        <li><a onclick="openOverlay('insights-overlay')">Insights</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="hero-video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>Creative Digital Agency</h1>
+        <p>We build powerful brands and digital experiences</p>
+        <a href="#who" class="hero-btn">Explore Our Story</a>
+    </div>
+</section>
+
+<section id="who" class="who-we-are">
+    <h2>Who We Are</h2>
+    <div class="slideshow-container">
+        <div class="card" style="display:block">
+            <div class="t-company">Jules Verne</div>
+            <p class="t-text">“They supported us hugely in turning this rebrand around very quickly. A true extension of our team.”</p>
+            <strong>Debbie O’Neil</strong>
+        </div>
+        <div class="card">
+            <div class="t-company">Elegant Resorts</div>
+            <p class="t-text">“Accord's creativity and adaptability bring fresh ideas that consistently deliver results.”</p>
+            <strong>Susie White</strong>
+        </div>
+    </div>
+    <div class="dots">
+        <span class="dot active" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+    </div>
+</section>
+
+<section class="expertise">
+    <h2>Our Expertise</h2>
+    <div class="expertise-grid">
+        <div class="exp-box"><i class="fa-solid fa-cube"></i><p>Strategy</p></div>
+        <div class="exp-box"><i class="fa-solid fa-layer-group"></i><p>Media</p></div>
+        <div class="exp-box"><i class="fa-solid fa-circle-nodes"></i><p>Digital</p></div>
+        <div class="exp-box"><i class="fa-solid fa-bezier-curve"></i><p>Creative</p></div>
+        <div class="exp-box"><i class="fa-solid fa-chart-line"></i><p>Performance</p></div>
+    </div>
+</section>
+
+<div id="work-overlay" class="overlay">
+    <span class="close-btn" onclick="closeOverlay('work-overlay')">✕</span>
+    <h1>Our Featured Work</h1>
+    <div class="grid">
+        <div class="grid-item">
+            <img src="images/work1.jpg" alt="Work 1">
+            <div class="grid-info"><h3>Jules Verne</h3><p>Rebrand and video production.</p></div>
+        </div>
+        <div class="grid-item">
+            <img src="images/work2.jpg" alt="Work 2">
+            <div class="grid-info"><h3>Elegant Resorts</h3><p>Digital strategy and growth.</p></div>
+        </div>
+        <div class="grid-item">
+            <img src="images/work3.jpg" alt="Work 3">
+            <div class="grid-info"><h3>Sandals</h3><p>Performance marketing results.</p></div>
+        </div>
+    </div>
+</div>
+
+<div id="insights-overlay" class="overlay">
+    <span class="close-btn" onclick="closeOverlay('insights-overlay')">✕</span>
+    <h1>Agency Insights</h1>
+    <div style="max-width: 1000px; margin: auto;">
+        <img src="images/insight-main.jpg" alt="Insight Banner" style="width: 100%; border-radius: 20px; margin-bottom: 40px;">
+        <h2 style="color: #379E94; font-size: 2.5rem; margin-bottom: 20px;">The Future of Digital Strategy 2026</h2>
+        <p style="font-size: 1.2rem; line-height: 1.8; color: #ccc;">Predictive analytics and hyper-personalization are transforming the digital landscape. Stay ahead with Accord.</p>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-left">
+        <div class="footer-logo">ACCORD</div>
+        <p>© 2026 Accord Marketing Agency. All Rights Reserved.</p>
+    </div>
+    <div class="big-text">Assume<br>nothing.</div>
+</footer>
+
+<script>
+    function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+    function openOverlay(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeOverlay(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = 'auto'; }
+
+    let slideIndex = 0;
+    const cards = document.getElementsByClassName("card");
+    const dots = document.getElementsByClassName("dot");
+    function showSlides(n) {
+        if (n >= cards.length) slideIndex = 0;
+        if (n < 0) slideIndex = cards.length - 1;
+        for (let i = 0; i < cards.length; i++) {
+            cards[i].style.display = "none";
+            dots[i].className = dots[i].className.replace(" active", "");
+        }
+        cards[slideIndex].style.display = "block";
+        dots[slideIndex].className += " active";
+    }
+    function currentSlide(n) { slideIndex = n; showSlides(slideIndex); }
+    setInterval(() => { slideIndex++; showSlides(slideIndex); }, 5000);
+</script>
+
+</body>
+</html>
